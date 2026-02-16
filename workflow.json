@@ -1,0 +1,45 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Message",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "chat_agent",
+        "type": "Agent",
+        "label": "Chat Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Chat Response",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "chat_agent"
+      },
+      {
+        "source": "chat_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "chat_agent",
+      "agent_id": "6993114e25f124ed758773fb",
+      "name": "Chat Agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.7,
+      "top_p": 0.95
+    }
+  ]
+}

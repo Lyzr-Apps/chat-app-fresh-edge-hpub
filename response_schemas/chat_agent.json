@@ -1,0 +1,17 @@
+{
+  "agent_name": "Chat Agent",
+  "agent_id": "6993114e25f124ed758773fb",
+  "agent_type": "json",
+  "accessor": "result.response",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "response": {
+        "type": "string",
+        "description": "The AI assistant's conversational response"
+      }
+    },
+    "required": ["response"]
+  }
+}
