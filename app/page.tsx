@@ -10,24 +10,24 @@ import { IoSend, IoAdd, IoChatbubbleEllipses, IoMenu, IoClose, IoTrash, IoCopy, 
 const CHAT_AGENT_ID = '6993114e25f124ed758773fb'
 
 const THEME_VARS: React.CSSProperties & Record<string, string> = {
-  '--background': '160 35% 96%',
-  '--foreground': '160 35% 8%',
-  '--card': '160 30% 99%',
-  '--card-foreground': '160 35% 8%',
-  '--primary': '160 85% 35%',
+  '--background': '0 30% 97%',
+  '--foreground': '0 30% 8%',
+  '--card': '0 25% 99%',
+  '--card-foreground': '0 30% 8%',
+  '--primary': '0 75% 50%',
   '--primary-foreground': '0 0% 100%',
-  '--secondary': '160 30% 93%',
-  '--secondary-foreground': '160 35% 12%',
-  '--accent': '45 95% 50%',
-  '--muted': '160 25% 90%',
-  '--muted-foreground': '160 25% 40%',
-  '--border': '160 28% 88%',
-  '--input': '160 25% 85%',
-  '--ring': '160 85% 35%',
-  '--sidebar-bg': '160 35% 97%',
-  '--sidebar-border': '160 28% 90%',
-  '--sidebar-primary': '160 85% 35%',
-  '--sidebar-accent': '160 30% 92%',
+  '--secondary': '0 25% 94%',
+  '--secondary-foreground': '0 30% 12%',
+  '--accent': '25 90% 55%',
+  '--muted': '0 20% 91%',
+  '--muted-foreground': '0 15% 45%',
+  '--border': '0 20% 90%',
+  '--input': '0 18% 87%',
+  '--ring': '0 75% 50%',
+  '--sidebar-bg': '0 28% 97%',
+  '--sidebar-border': '0 20% 91%',
+  '--sidebar-primary': '0 75% 50%',
+  '--sidebar-accent': '0 25% 93%',
 } as React.CSSProperties & Record<string, string>
 
 const SUGGESTED_STARTERS = [
@@ -74,7 +74,7 @@ function formatInline(text: string): React.ReactNode {
   return segments.map((segment, i) => {
     if (segment.startsWith('`') && segment.endsWith('`') && segment.length > 2) {
       return (
-        <code key={i} className="px-1.5 py-0.5 rounded font-mono text-xs" style={{ backgroundColor: 'hsl(160 25% 90%)', color: 'hsl(160 85% 28%)' }}>
+        <code key={i} className="px-1.5 py-0.5 rounded font-mono text-xs" style={{ backgroundColor: 'hsl(0 20% 91%)', color: 'hsl(0 75% 40%)' }}>
           {segment.slice(1, -1)}
         </code>
       )
@@ -105,14 +105,14 @@ function renderMarkdown(text: string): React.ReactNode {
     if (line.startsWith('```')) {
       if (inCodeBlock) {
         elements.push(
-          <div key={i} className="my-2 rounded-lg overflow-hidden" style={{ backgroundColor: 'hsl(160 35% 10%)', border: '1px solid hsl(160 28% 25%)' }}>
+          <div key={i} className="my-2 rounded-lg overflow-hidden" style={{ backgroundColor: 'hsl(0 25% 10%)', border: '1px solid hsl(0 20% 25%)' }}>
             {codeBlockLang && (
-              <div className="px-3 py-1 text-xs font-mono" style={{ color: 'hsl(160 25% 60%)', borderBottom: '1px solid hsl(160 28% 25%)' }}>
+              <div className="px-3 py-1 text-xs font-mono" style={{ color: 'hsl(0 15% 60%)', borderBottom: '1px solid hsl(0 20% 25%)' }}>
                 {codeBlockLang}
               </div>
             )}
             <pre className="px-3 py-2 overflow-x-auto">
-              <code className="text-xs font-mono leading-relaxed" style={{ color: 'hsl(160 30% 85%)' }}>
+              <code className="text-xs font-mono leading-relaxed" style={{ color: 'hsl(0 20% 87%)' }}>
                 {codeBlockContent.join('\n')}
               </code>
             </pre>
@@ -177,14 +177,14 @@ function renderMarkdown(text: string): React.ReactNode {
 function TypingIndicator() {
   return (
     <div className="flex items-start gap-3 px-4 py-2">
-      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'hsl(160 85% 35%)', color: 'white' }}>
+      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'hsl(0 75% 50%)', color: 'white' }}>
         <IoSparkles size={14} />
       </div>
       <div className="rounded-2xl rounded-tl-sm px-4 py-3 max-w-[80%]" style={{ background: 'rgba(255,255,255,0.75)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', border: '1px solid rgba(255,255,255,0.18)' }}>
         <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full animate-bounce" style={{ backgroundColor: 'hsl(160 85% 35%)', animationDelay: '0ms', animationDuration: '1.2s' }} />
-          <span className="w-2 h-2 rounded-full animate-bounce" style={{ backgroundColor: 'hsl(160 85% 35%)', animationDelay: '150ms', animationDuration: '1.2s' }} />
-          <span className="w-2 h-2 rounded-full animate-bounce" style={{ backgroundColor: 'hsl(160 85% 35%)', animationDelay: '300ms', animationDuration: '1.2s' }} />
+          <span className="w-2 h-2 rounded-full animate-bounce" style={{ backgroundColor: 'hsl(0 75% 50%)', animationDelay: '0ms', animationDuration: '1.2s' }} />
+          <span className="w-2 h-2 rounded-full animate-bounce" style={{ backgroundColor: 'hsl(0 75% 50%)', animationDelay: '150ms', animationDuration: '1.2s' }} />
+          <span className="w-2 h-2 rounded-full animate-bounce" style={{ backgroundColor: 'hsl(0 75% 50%)', animationDelay: '300ms', animationDuration: '1.2s' }} />
         </div>
       </div>
     </div>
@@ -239,24 +239,24 @@ function ConversationItem({
       onClick={onSelect}
       className="w-full text-left px-3 py-3 rounded-xl transition-all duration-200 group relative"
       style={{
-        backgroundColor: isActive ? 'hsl(160 30% 92%)' : 'transparent',
-        borderLeft: isActive ? '3px solid hsl(160 85% 35%)' : '3px solid transparent',
+        backgroundColor: isActive ? 'hsl(0 25% 93%)' : 'transparent',
+        borderLeft: isActive ? '3px solid hsl(0 75% 50%)' : '3px solid transparent',
       }}
     >
       <div className="flex items-start gap-2.5">
-        <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: isActive ? 'hsl(160 85% 35%)' : 'hsl(160 25% 90%)', color: isActive ? 'white' : 'hsl(160 25% 40%)' }}>
+        <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: isActive ? 'hsl(0 75% 50%)' : 'hsl(0 20% 91%)', color: isActive ? 'white' : 'hsl(0 15% 45%)' }}>
           <IoChatbubbleEllipses size={14} />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-medium truncate" style={{ color: 'hsl(160 35% 8%)' }}>
+            <span className="text-sm font-medium truncate" style={{ color: 'hsl(0 30% 8%)' }}>
               {conversation.title}
             </span>
-            <span className="text-xs flex-shrink-0" style={{ color: 'hsl(160 25% 40%)' }}>
+            <span className="text-xs flex-shrink-0" style={{ color: 'hsl(0 15% 45%)' }}>
               {formatRelativeTime(conversation.timestamp, now)}
             </span>
           </div>
-          <p className="text-xs mt-0.5 truncate" style={{ color: 'hsl(160 25% 40%)' }}>
+          <p className="text-xs mt-0.5 truncate" style={{ color: 'hsl(0 15% 45%)' }}>
             {preview}
           </p>
         </div>
@@ -264,7 +264,7 @@ function ConversationItem({
       <button
         onClick={(e) => { e.stopPropagation(); onDelete(); }}
         className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 p-1 rounded-md hover:bg-red-50"
-        style={{ color: 'hsl(0 60% 50%)' }}
+        style={{ color: 'hsl(0 75% 50%)' }}
         aria-label="Delete conversation"
       >
         <IoTrash size={13} />
@@ -289,10 +289,10 @@ function ChatBubble({ message, onCopy }: { message: ChatMessage; onCopy: (text: 
     return (
       <div className="flex justify-end px-4 py-1.5 group">
         <div className="max-w-[75%] flex flex-col items-end">
-          <div className="rounded-2xl rounded-br-sm px-4 py-2.5 shadow-md" style={{ background: 'linear-gradient(135deg, hsl(160 85% 35%) 0%, hsl(160 75% 30%) 100%)', color: 'white' }}>
+          <div className="rounded-2xl rounded-br-sm px-4 py-2.5 shadow-md" style={{ background: 'linear-gradient(135deg, hsl(0 75% 50%) 0%, hsl(0 70% 42%) 100%)', color: 'white' }}>
             <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
           </div>
-          <span className="text-xs mt-1 px-1" style={{ color: 'hsl(160 25% 55%)' }}>
+          <span className="text-xs mt-1 px-1" style={{ color: 'hsl(0 15% 55%)' }}>
             {formatTime(message.timestamp)}
           </span>
         </div>
@@ -302,18 +302,18 @@ function ChatBubble({ message, onCopy }: { message: ChatMessage; onCopy: (text: 
 
   return (
     <div className="flex items-start gap-3 px-4 py-1.5 group">
-      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1 shadow-sm" style={{ backgroundColor: 'hsl(160 85% 35%)', color: 'white' }}>
+      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1 shadow-sm" style={{ backgroundColor: 'hsl(0 75% 50%)', color: 'white' }}>
         <IoSparkles size={14} />
       </div>
       <div className="max-w-[80%] flex flex-col">
-        <div className="rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm" style={{ background: 'rgba(255,255,255,0.78)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', border: '1px solid rgba(255,255,255,0.22)', color: 'hsl(160 35% 8%)' }}>
+        <div className="rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm" style={{ background: 'rgba(255,255,255,0.78)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', border: '1px solid rgba(255,255,255,0.22)', color: 'hsl(0 30% 8%)' }}>
           {renderMarkdown(message.content)}
         </div>
         <div className="flex items-center gap-2 mt-1 px-1">
-          <span className="text-xs" style={{ color: 'hsl(160 25% 55%)' }}>
+          <span className="text-xs" style={{ color: 'hsl(0 15% 55%)' }}>
             {formatTime(message.timestamp)}
           </span>
-          <button onClick={handleCopy} className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 p-0.5 rounded" style={{ color: 'hsl(160 25% 50%)' }} aria-label="Copy message">
+          <button onClick={handleCopy} className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 p-0.5 rounded" style={{ color: 'hsl(0 15% 50%)' }} aria-label="Copy message">
             {copied ? <IoCheckmark size={13} /> : <IoCopy size={13} />}
           </button>
         </div>
@@ -328,17 +328,17 @@ function EmptyState({ onStarterClick }: { onStarterClick: (text: string) => void
   return (
     <div className="flex-1 flex items-center justify-center px-6">
       <div className="text-center max-w-md">
-        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg" style={{ background: 'linear-gradient(135deg, hsl(160 85% 35%) 0%, hsl(160 75% 28%) 100%)', color: 'white' }}>
+        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg" style={{ background: 'linear-gradient(135deg, hsl(0 75% 50%) 0%, hsl(0 70% 40%) 100%)', color: 'white' }}>
           <IoChatbubbleEllipses size={28} />
         </div>
-        <h2 className="text-2xl font-bold mb-2" style={{ color: 'hsl(160 35% 8%)', letterSpacing: '-0.01em' }}>
+        <h2 className="text-2xl font-bold mb-2" style={{ color: 'hsl(0 30% 8%)', letterSpacing: '-0.01em' }}>
           Welcome to ChitChat
         </h2>
-        <p className="text-sm mb-8 leading-relaxed" style={{ color: 'hsl(160 25% 40%)' }}>
+        <p className="text-sm mb-8 leading-relaxed" style={{ color: 'hsl(0 15% 45%)' }}>
           Start a conversation with your AI assistant. Ask questions, get creative help, or just have a friendly chat.
         </p>
         <div className="space-y-2.5">
-          <p className="text-xs font-medium uppercase tracking-wider mb-3" style={{ color: 'hsl(160 25% 50%)' }}>
+          <p className="text-xs font-medium uppercase tracking-wider mb-3" style={{ color: 'hsl(0 15% 50%)' }}>
             Try asking
           </p>
           {SUGGESTED_STARTERS.map((starter, idx) => (
@@ -346,11 +346,11 @@ function EmptyState({ onStarterClick }: { onStarterClick: (text: string) => void
               key={idx}
               onClick={() => onStarterClick(starter)}
               className="w-full text-left px-4 py-3 rounded-xl text-sm transition-all duration-200 flex items-center gap-3 group"
-              style={{ background: 'rgba(255,255,255,0.6)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.2)', color: 'hsl(160 35% 12%)' }}
+              style={{ background: 'rgba(255,255,255,0.6)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.2)', color: 'hsl(0 30% 12%)' }}
               onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.85)'; e.currentTarget.style.transform = 'translateX(4px)' }}
               onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.6)'; e.currentTarget.style.transform = 'translateX(0)' }}
             >
-              <IoChevronForward size={14} style={{ color: 'hsl(160 85% 35%)' }} className="flex-shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
+              <IoChevronForward size={14} style={{ color: 'hsl(0 75% 50%)' }} className="flex-shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
               <span>{starter}</span>
             </button>
           ))}
@@ -364,22 +364,22 @@ function EmptyState({ onStarterClick }: { onStarterClick: (text: string) => void
 
 function AgentStatusBar({ isActive }: { isActive: boolean }) {
   return (
-    <div className="px-4 py-2.5 flex items-center gap-3" style={{ borderTop: '1px solid hsl(160 28% 90%)' }}>
+    <div className="px-4 py-2.5 flex items-center gap-3" style={{ borderTop: '1px solid hsl(0 20% 91%)' }}>
       <div className="flex items-center gap-2 flex-1 min-w-0">
-        <div className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'hsl(160 30% 92%)', color: 'hsl(160 85% 35%)' }}>
+        <div className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'hsl(0 25% 93%)', color: 'hsl(0 75% 50%)' }}>
           <IoSparkles size={12} />
         </div>
         <div className="min-w-0">
-          <p className="text-xs font-medium truncate" style={{ color: 'hsl(160 35% 12%)' }}>Chat Agent</p>
-          <p className="text-xs truncate" style={{ color: 'hsl(160 25% 50%)' }}>GPT-4.1 via OpenAI</p>
+          <p className="text-xs font-medium truncate" style={{ color: 'hsl(0 30% 12%)' }}>Chat Agent</p>
+          <p className="text-xs truncate" style={{ color: 'hsl(0 15% 50%)' }}>GPT-4.1 via OpenAI</p>
         </div>
       </div>
       <div className="flex items-center gap-1.5 flex-shrink-0">
         <span className="relative flex h-2 w-2">
-          {isActive && <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ backgroundColor: 'hsl(45 95% 50%)' }} />}
-          <span className="relative inline-flex rounded-full h-2 w-2" style={{ backgroundColor: isActive ? 'hsl(45 95% 50%)' : 'hsl(160 85% 45%)' }} />
+          {isActive && <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ backgroundColor: 'hsl(25 90% 55%)' }} />}
+          <span className="relative inline-flex rounded-full h-2 w-2" style={{ backgroundColor: isActive ? 'hsl(25 90% 55%)' : 'hsl(0 75% 55%)' }} />
         </span>
-        <span className="text-xs" style={{ color: 'hsl(160 25% 50%)' }}>
+        <span className="text-xs" style={{ color: 'hsl(0 15% 50%)' }}>
           {isActive ? 'Processing' : 'Ready'}
         </span>
       </div>
@@ -644,7 +644,7 @@ export default function Page() {
   const displayTime = currentTime ?? new Date()
 
   return (
-    <div style={{ ...THEME_VARS, background: 'linear-gradient(135deg, hsl(160 40% 94%) 0%, hsl(180 35% 93%) 30%, hsl(160 35% 95%) 60%, hsl(140 40% 94%) 100%)' }} className="h-screen w-screen flex overflow-hidden font-sans" >
+    <div style={{ ...THEME_VARS, background: 'linear-gradient(135deg, hsl(0 30% 96%) 0%, hsl(350 25% 95%) 30%, hsl(0 28% 96%) 60%, hsl(10 30% 96%) 100%)' }} className="h-screen w-screen flex overflow-hidden font-sans" >
 
       {/* Mobile overlay */}
       {sidebarOpen && (
@@ -660,20 +660,20 @@ export default function Page() {
           background: 'rgba(255, 255, 255, 0.65)',
           backdropFilter: 'blur(20px)',
           WebkitBackdropFilter: 'blur(20px)',
-          borderRight: '1px solid hsl(160 28% 90%)',
+          borderRight: '1px solid hsl(0 20% 91%)',
         }}
       >
         {/* Sidebar header */}
-        <div className="p-4 flex items-center justify-between" style={{ borderBottom: '1px solid hsl(160 28% 90%)' }}>
+        <div className="p-4 flex items-center justify-between" style={{ borderBottom: '1px solid hsl(0 20% 91%)' }}>
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center shadow-sm" style={{ background: 'linear-gradient(135deg, hsl(160 85% 35%) 0%, hsl(160 75% 28%) 100%)', color: 'white' }}>
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center shadow-sm" style={{ background: 'linear-gradient(135deg, hsl(0 75% 50%) 0%, hsl(0 70% 40%) 100%)', color: 'white' }}>
               <IoChatbubbleEllipses size={16} />
             </div>
-            <span className="text-base font-semibold" style={{ color: 'hsl(160 35% 8%)', letterSpacing: '-0.01em' }}>
+            <span className="text-base font-semibold" style={{ color: 'hsl(0 30% 8%)', letterSpacing: '-0.01em' }}>
               ChitChat
             </span>
           </div>
-          <button className="md:hidden p-1.5 rounded-lg transition-colors" style={{ color: 'hsl(160 25% 40%)' }} onClick={() => setSidebarOpen(false)} aria-label="Close sidebar">
+          <button className="md:hidden p-1.5 rounded-lg transition-colors" style={{ color: 'hsl(0 15% 45%)' }} onClick={() => setSidebarOpen(false)} aria-label="Close sidebar">
             <IoClose size={20} />
           </button>
         </div>
@@ -683,9 +683,9 @@ export default function Page() {
           <button
             onClick={createNewConversation}
             className="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 shadow-sm"
-            style={{ backgroundColor: 'hsl(160 85% 35%)', color: 'white' }}
-            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'hsl(160 85% 30%)'; e.currentTarget.style.transform = 'translateY(-1px)' }}
-            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'hsl(160 85% 35%)'; e.currentTarget.style.transform = 'translateY(0)' }}
+            style={{ backgroundColor: 'hsl(0 75% 50%)', color: 'white' }}
+            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'hsl(0 75% 44%)'; e.currentTarget.style.transform = 'translateY(-1px)' }}
+            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'hsl(0 75% 50%)'; e.currentTarget.style.transform = 'translateY(0)' }}
           >
             <IoAdd size={18} />
             New Chat
@@ -696,11 +696,11 @@ export default function Page() {
         <div className="flex-1 overflow-y-auto px-2 py-2 space-y-0.5">
           {conversations.length === 0 ? (
             <div className="text-center py-10 px-4">
-              <IoChatbubbleEllipses size={28} style={{ color: 'hsl(160 25% 78%)' }} className="mx-auto mb-3" />
-              <p className="text-xs" style={{ color: 'hsl(160 25% 55%)' }}>
+              <IoChatbubbleEllipses size={28} style={{ color: 'hsl(0 15% 78%)' }} className="mx-auto mb-3" />
+              <p className="text-xs" style={{ color: 'hsl(0 15% 55%)' }}>
                 No conversations yet.
               </p>
-              <p className="text-xs mt-1" style={{ color: 'hsl(160 25% 65%)' }}>
+              <p className="text-xs mt-1" style={{ color: 'hsl(0 15% 65%)' }}>
                 Start chatting to see history here.
               </p>
             </div>
@@ -719,13 +719,13 @@ export default function Page() {
         </div>
 
         {/* Sample Data Toggle */}
-        <div className="px-4 py-3" style={{ borderTop: '1px solid hsl(160 28% 90%)' }}>
+        <div className="px-4 py-3" style={{ borderTop: '1px solid hsl(0 20% 91%)' }}>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium" style={{ color: 'hsl(160 25% 40%)' }}>Sample Data</span>
+            <span className="text-xs font-medium" style={{ color: 'hsl(0 15% 45%)' }}>Sample Data</span>
             <button
               onClick={() => setSampleDataOn(prev => !prev)}
               className="relative w-10 h-5 rounded-full transition-colors duration-200"
-              style={{ backgroundColor: sampleDataOn ? 'hsl(160 85% 35%)' : 'hsl(160 25% 82%)' }}
+              style={{ backgroundColor: sampleDataOn ? 'hsl(0 75% 50%)' : 'hsl(0 18% 84%)' }}
               aria-label="Toggle sample data"
             >
               <span
@@ -743,24 +743,24 @@ export default function Page() {
       {/* ─── Main Chat Area ───────────────────────────────────── */}
       <main className="flex-1 flex flex-col h-full min-w-0">
         {/* Chat header */}
-        <header className="flex items-center gap-3 px-4 py-3 flex-shrink-0" style={{ background: 'rgba(255,255,255,0.5)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderBottom: '1px solid hsl(160 28% 90%)' }}>
-          <button className="md:hidden p-1.5 rounded-lg transition-colors" style={{ color: 'hsl(160 35% 8%)' }} onClick={() => setSidebarOpen(true)} aria-label="Open sidebar">
+        <header className="flex items-center gap-3 px-4 py-3 flex-shrink-0" style={{ background: 'rgba(255,255,255,0.5)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderBottom: '1px solid hsl(0 20% 91%)' }}>
+          <button className="md:hidden p-1.5 rounded-lg transition-colors" style={{ color: 'hsl(0 30% 8%)' }} onClick={() => setSidebarOpen(true)} aria-label="Open sidebar">
             <IoMenu size={22} />
           </button>
           <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-semibold truncate" style={{ color: 'hsl(160 35% 8%)', letterSpacing: '-0.01em' }}>
+            <h1 className="text-sm font-semibold truncate" style={{ color: 'hsl(0 30% 8%)', letterSpacing: '-0.01em' }}>
               {activeConversation?.title ?? 'ChitChat'}
             </h1>
-            <p className="text-xs" style={{ color: 'hsl(160 25% 50%)' }}>
+            <p className="text-xs" style={{ color: 'hsl(0 15% 50%)' }}>
               {activeConversation ? `${activeConversation.messages.length} messages` : 'AI-powered chat assistant'}
             </p>
           </div>
           {activeConversation && (
             <div className="flex items-center gap-1.5 flex-shrink-0">
               <span className="relative flex h-2 w-2">
-                <span className="relative inline-flex rounded-full h-2 w-2" style={{ backgroundColor: 'hsl(160 85% 45%)' }} />
+                <span className="relative inline-flex rounded-full h-2 w-2" style={{ backgroundColor: 'hsl(0 75% 55%)' }} />
               </span>
-              <span className="text-xs" style={{ color: 'hsl(160 25% 50%)' }}>Online</span>
+              <span className="text-xs" style={{ color: 'hsl(0 15% 50%)' }}>Online</span>
             </div>
           )}
         </header>
@@ -801,7 +801,7 @@ export default function Page() {
               rows={1}
               className="flex-1 resize-none bg-transparent outline-none text-sm leading-relaxed placeholder:text-sm"
               style={{
-                color: 'hsl(160 35% 8%)',
+                color: 'hsl(0 30% 8%)',
                 maxHeight: '140px',
                 lineHeight: '1.55',
               }}
@@ -812,8 +812,8 @@ export default function Page() {
               disabled={!inputValue.trim() || isLoading}
               className="flex-shrink-0 w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200 shadow-sm"
               style={{
-                backgroundColor: inputValue.trim() && !isLoading ? 'hsl(160 85% 35%)' : 'hsl(160 25% 85%)',
-                color: inputValue.trim() && !isLoading ? 'white' : 'hsl(160 25% 60%)',
+                backgroundColor: inputValue.trim() && !isLoading ? 'hsl(0 75% 50%)' : 'hsl(0 18% 87%)',
+                color: inputValue.trim() && !isLoading ? 'white' : 'hsl(0 15% 60%)',
                 cursor: inputValue.trim() && !isLoading ? 'pointer' : 'not-allowed',
               }}
               aria-label="Send message"
@@ -828,7 +828,7 @@ export default function Page() {
               )}
             </button>
           </div>
-          <p className="text-center text-xs mt-2" style={{ color: 'hsl(160 25% 65%)' }}>
+          <p className="text-center text-xs mt-2" style={{ color: 'hsl(0 15% 65%)' }}>
             Press Enter to send, Shift+Enter for new line
           </p>
         </div>
